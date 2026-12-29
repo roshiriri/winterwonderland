@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Wonderland</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/atmosphere.css">
+</head>
+<body>
+
+  <!-- Soft drifting clouds (decoration only) -->
+  <div class="clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+
+  <!-- Fairy lights (decoration only) -->
+  <ul class="fairy-lights" aria-hidden="true">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+
+  <header class="hero">
+    <span class="sparkle" style="top: 20%; left: 12%;" aria-hidden="true">✦</span>
+    <span class="sparkle" style="top: 55%; left: 85%; animation-delay: 1s;" aria-hidden="true">✦</span>
+    <span class="sparkle" style="top: 12%; left: 78%; animation-delay: 2s;" aria-hidden="true">✧</span>
+    <span class="sparkle" style="top: 70%; left: 8%; animation-delay: 1.5s;" aria-hidden="true">✧</span>
+
+    <h1>Welcome to the Winter Wonderland</h1>
+    <p>Pick a little project, decorate it your way, and bring your creations together on a memory board.</p>
+  </header>
+
+  <main class="cards">
+
+    <article class="card" data-creation="snowman">     <!-- the "Build a Snowman" card -->
+      <svg viewBox="0 0 120 140" role="img" aria-label="A cute snowman">
+        <circle cx="60" cy="100" r="34" fill="#fff" stroke="#BFD8E6" stroke-width="3"/>
+        <circle cx="60" cy="58" r="24" fill="#fff" stroke="#BFD8E6" stroke-width="3"/>
+        <rect x="42" y="22" width="36" height="8" rx="3" fill="#2F5D50"/>
+        <rect x="48" y="6" width="24" height="18" rx="3" fill="#2F5D50"/>
+        <circle cx="52" cy="54" r="3" fill="#3b2a2f"/>
+        <circle cx="68" cy="54" r="3" fill="#3b2a2f"/>
+        <polygon points="60,60 76,64 60,68" fill="#E58A3B"/>
+        <circle cx="46" cy="64" r="4" fill="#f4b6c2"/>
+        <circle cx="74" cy="64" r="4" fill="#f4b6c2"/>
+        <rect x="38" y="78" width="44" height="9" rx="4" fill="#9B2D45"/>
+      </svg>
+      <h2>Build a Snowman</h2>
+      <p>Choose a face, a scarf and a cosy hat.</p>
+      <a class="btn" href="pages/snowman.html">Start building</a>
+    </article>
+
+    <article class="card" data-creation="tree">        <!-- the "Decorate a Tree" card -->
+      <svg viewBox="0 0 120 140" role="img" aria-label="A decorated Christmas tree">
+        <rect x="52" y="112" width="16" height="22" fill="#8a5a3c"/>
+        <polygon points="60,30 18,76 102,76" fill="#2F5D50"/>
+        <polygon points="60,52 12,102 108,102" fill="#3b7365"/>
+        <polygon points="60,10 64,22 76,22 66,30 70,42 60,35 50,42 54,30 44,22 56,22" fill="#C9A45C"/>
+        <circle cx="48" cy="70" r="5" fill="#9B2D45"/>
+        <circle cx="72" cy="88" r="5" fill="#C9BEDD"/>
+        <circle cx="44" cy="94" r="5" fill="#C9A45C"/>
+        <circle cx="62" cy="62" r="4" fill="#BFD8E6"/>
+      </svg>
+      <h2>Decorate a Tree</h2>
+      <p>Hang baubles, bows and twinkly lights.</p>
+      <a class="btn" href="pages/christmas-tree.html">Start decorating</a>
+    </article>
+
+    <article class="card" data-creation="cake">
+      <svg viewBox="0 0 120 140" role="img" aria-label="A birthday cake with a candle">
+        <rect x="58" y="34" width="4" height="22" fill="#C9BEDD"/>
+        <ellipse cx="60" cy="28" rx="5" ry="8" fill="#E58A3B"/>
+        <rect x="20" y="82" width="80" height="40" rx="8" fill="#F1E3C8" stroke="#C9A45C" stroke-width="2"/>
+        <rect x="32" y="56" width="56" height="30" rx="8" fill="#f4b6c2" stroke="#9B2D45" stroke-width="2"/>
+        <path d="M32 66 q7 10 14 0 q7 10 14 0 q7 10 14 0 q7 10 14 0" fill="#fff" stroke="none"/>
+        <circle cx="46" cy="104" r="4" fill="#9B2D45"/>
+        <circle cx="60" cy="108" r="4" fill="#C9A45C"/>
+        <circle cx="74" cy="104" r="4" fill="#9B2D45"/>
+      </svg>
+      <h2>Design a Cake</h2>
+      <p>Pick layers, icing and a sweet message.</p>
+      <a class="btn" href="pages/birthday-cake.html">Start baking</a>
+    </article>
+
+  </main>
+
+  <section class="memory-cta">
+    <h2>Ready for your memory board?</h2>
+    <p id="board-hint">Finish and save your creations, then bring them together around your own video.</p>
+    <a class="btn" href="pages/final-display.html">✨ Make my memory board</a>
+  </section>
+
+  <footer class="snow-ground">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,60 C240,110 480,10 720,50 C960,90 1200,20 1440,60 L1440,120 L0,120 Z" fill="#ffffff"/>
+    </svg>
+    <p>Made with love and a little snow ❄</p>
+  </footer>
+
+  <script src="js/snowfall.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

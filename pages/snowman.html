@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build a Snowman</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/activity.css">
+  <link rel="stylesheet" href="../css/atmosphere.css">
+</head>
+<body>
+
+  <header class="activity-header">
+    <a class="btn" href="../index.html">← Home</a>
+    <h1>Build a Snowman</h1>
+  </header>
+
+  <main class="workspace">
+
+    <!-- CHILD 1 of the grid: the picture -->
+    <section class="stage" aria-label="Your snowman">
+      <svg id="snowman-svg" viewBox="-125 0 550 400" role="img" aria-label="Your snowman creation">
+        <g id="background-layer"></g>
+        <g id="arms-layer"></g>
+        <g id="body-layer"></g>
+        <g id="buttons-layer"></g>
+        <g id="scarf-layer"></g>
+        <g id="face-layer"></g>
+        <g id="hat-layer"></g>
+        <g id="stickers-layer"></g>
+      </svg>
+    </section>
+
+    <!-- CHILD 2 of the grid: the options card. EVERYTHING below must stay inside it. -->
+    <section class="panel" id="panel" aria-label="Decoration options">
+
+      <div class="option-group">
+        <h2>Body</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="body" data-value="simple">Simple</button>
+          <button type="button" class="chip" data-group="body" data-value="classic">Classic</button>
+          <button type="button" class="chip" data-group="body" data-value="chubby">Chubby</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Eyes</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="eyes" data-value="dots">Dots</button>
+          <button type="button" class="chip" data-group="eyes" data-value="sparkly">Sparkly</button>
+          <button type="button" class="chip" data-group="eyes" data-value="happy">Happy</button>
+          <button type="button" class="chip" data-group="eyes" data-value="sleepy">Sleepy</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Mouth</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="mouth" data-value="smile">Smile</button>
+          <button type="button" class="chip" data-group="mouth" data-value="grin">Grin</button>
+          <button type="button" class="chip" data-group="mouth" data-value="surprised">Surprised</button>
+          <button type="button" class="chip" data-group="mouth" data-value="coal">Coal dots</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Rosy cheeks</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="blush" data-value="on">On</button>
+          <button type="button" class="chip" data-group="blush" data-value="off">Off</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Hat</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="hat" data-value="none">None</button>
+          <button type="button" class="chip" data-group="hat" data-value="tophat">Top hat</button>
+          <button type="button" class="chip" data-group="hat" data-value="beanie">Beanie</button>
+          <button type="button" class="chip" data-group="hat" data-value="santa">Santa hat</button>
+          <button type="button" class="chip" data-group="hat" data-value="earmuffs">Earmuffs</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Scarf</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="scarf" data-value="none">None</button>
+          <button type="button" class="chip" data-group="scarf" data-value="cranberry">Cranberry</button>
+          <button type="button" class="chip" data-group="scarf" data-value="striped">Striped</button>
+          <button type="button" class="chip" data-group="scarf" data-value="blue">Blue</button>
+          <button type="button" class="chip" data-group="scarf" data-value="lavender">Lavender</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Buttons</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="buttons" data-value="none">None</button>
+          <button type="button" class="chip" data-group="buttons" data-value="coal">Coal</button>
+          <button type="button" class="chip" data-group="buttons" data-value="candy">Candy</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Arms</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="arms" data-value="none">None</button>
+          <button type="button" class="chip" data-group="arms" data-value="sticks">Twigs</button>
+          <button type="button" class="chip" data-group="arms" data-value="waving">Waving</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Background</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="background" data-value="day">Day</button>
+          <button type="button" class="chip" data-group="background" data-value="night">Night</button>
+          <button type="button" class="chip" data-group="background" data-value="forest">Forest</button>
+          <button type="button" class="chip" data-group="background" data-value="sunset">Sunset</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Decorations</h2>
+        <p class="hint">Tap one to add it, then drag it wherever you like. Tap a decoration in the picture to select it.</p>
+        <div class="options">
+          <button type="button" class="chip" data-add="star">⭐ Star</button>
+          <button type="button" class="chip" data-add="snowflake">❄️ Snowflake</button>
+          <button type="button" class="chip" data-add="holly">🌿 Holly</button>
+          <button type="button" class="chip" data-add="candycane">🍬 Candy cane</button>
+          <button type="button" class="chip" data-add="heart">💗 Heart</button>
+          <button type="button" class="chip" data-add="bauble">🔴 Bauble</button>
+        </div>
+        <div class="options">
+          <button type="button" class="chip" id="remove-btn" disabled>Remove selected</button>
+          <button type="button" class="chip" id="clear-btn">Clear all</button>
+        </div>
+      </div>
+
+           <div class="actions">
+        <button type="button" class="btn" id="randomise-btn">🎲 Surprise me</button>
+        <button type="button" class="btn btn-soft" id="reset-btn">Start over</button>
+      </div>
+
+      <div class="save-area">
+        <button type="button" class="btn" id="save-btn">💾 Finish &amp; Save</button>
+        <p class="status" id="save-status" role="status"></p>
+
+        <figure class="polaroid" id="saved-card" hidden>
+          <img id="saved-preview" alt="Your saved snowman">
+          <figcaption>My snowman</figcaption>
+        </figure>
+      </div>
+
+    </section>
+    <!-- end of the options card -->
+
+  </main>
+
+  <script src="../js/snowfall.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/scenes.js"></script>
+  <script src="../js/decorate.js"></script>
+  <script src="../js/snowman.js"></script>
+
+</body>
+</html>

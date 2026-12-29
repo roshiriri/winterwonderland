@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decorate a Christmas Tree</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/activity.css">
+  <link rel="stylesheet" href="../css/atmosphere.css">
+</head>
+<body>
+
+  <header class="activity-header">
+    <a class="btn" href="../index.html">← Home</a>
+    <h1>Decorate a Tree</h1>
+  </header>
+
+  <main class="workspace">
+
+    <!-- CHILD 1 of the grid: the picture -->
+    <section class="stage" aria-label="Your Christmas tree">
+      <svg id="tree-svg" viewBox="-125 0 550 400" role="img" aria-label="Your Christmas tree creation">
+        <g id="background-layer"></g>
+        <g id="tree-layer"></g>
+        <g id="ornaments-layer"></g>
+      </svg>
+    </section>
+
+    <!-- CHILD 2 of the grid: the options card. EVERYTHING below must stay inside it. -->
+    <section class="panel" id="panel" aria-label="Tree options">
+
+      <div class="option-group">
+        <h2>Tree colour</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="colour" data-value="evergreen">Evergreen</button>
+          <button type="button" class="chip" data-group="colour" data-value="sage">Sage</button>
+          <button type="button" class="chip" data-group="colour" data-value="blue">Blue spruce</button>
+          <button type="button" class="chip" data-group="colour" data-value="lavender">Lavender</button>
+          <button type="button" class="chip" data-group="colour" data-value="white">Frosted white</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Style</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="style" data-value="classic">Classic</button>
+          <button type="button" class="chip" data-group="style" data-value="fluffy">Fluffy</button>
+          <button type="button" class="chip" data-group="style" data-value="slim">Slim</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Size</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="size" data-value="small">Small</button>
+          <button type="button" class="chip" data-group="size" data-value="medium">Medium</button>
+          <button type="button" class="chip" data-group="size" data-value="large">Large</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Snowy branches</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="snow" data-value="on">On</button>
+          <button type="button" class="chip" data-group="snow" data-value="off">Off</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Tree topper</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="topper" data-value="star">Star</button>
+          <button type="button" class="chip" data-group="topper" data-value="bow">Bow</button>
+          <button type="button" class="chip" data-group="topper" data-value="none">None</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Fairy lights</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="lights" data-value="off">Off</button>
+          <button type="button" class="chip" data-group="lights" data-value="warm">Warm</button>
+          <button type="button" class="chip" data-group="lights" data-value="colourful">Colourful</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Background</h2>
+        <div class="options">
+          <button type="button" class="chip" data-group="background" data-value="night">Night</button>
+          <button type="button" class="chip" data-group="background" data-value="day">Day</button>
+          <button type="button" class="chip" data-group="background" data-value="forest">Forest</button>
+          <button type="button" class="chip" data-group="background" data-value="cosy">Cosy room</button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <h2>Ornaments</h2>
+        <p class="hint">Tap one to add it, then drag it onto the tree. Tap an ornament in the picture to select it.</p>
+        <div class="options">
+          <button type="button" class="chip" data-add="star">⭐ Star</button>
+          <button type="button" class="chip" data-add="bow">🎀 Bow</button>
+          <button type="button" class="chip" data-add="bauble">🔴 Red bauble</button>
+          <button type="button" class="chip" data-add="baubleGold">🟡 Gold bauble</button>
+          <button type="button" class="chip" data-add="baubleBlue">🔵 Blue bauble</button>
+          <button type="button" class="chip" data-add="candycane">🍬 Candy cane</button>
+          <button type="button" class="chip" data-add="snowflake">❄️ Snowflake</button>
+          <button type="button" class="chip" data-add="present">🎁 Present</button>
+          <button type="button" class="chip" data-add="bell">🔔 Bell</button>
+          <button type="button" class="chip" data-add="heart">💗 Heart</button>
+        </div>
+        <div class="options">
+          <button type="button" class="chip" id="remove-btn" disabled>Remove selected</button>
+          <button type="button" class="chip" id="clear-btn">Clear all</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="randomise-btn">🎲 Surprise me</button>
+        <button type="button" class="btn btn-soft" id="reset-btn">Start over</button>
+      </div>
+
+      <div class="save-area">
+        <button type="button" class="btn" id="save-btn">💾 Finish &amp; Save</button>
+        <p class="status" id="save-status" role="status"></p>
+
+        <figure class="polaroid" id="saved-card" hidden>
+          <img id="saved-preview" alt="Your saved Christmas tree">
+          <figcaption>My tree</figcaption>
+        </figure>
+      </div>
+
+    </section>
+    <!-- end of the options card -->
+
+  </main>
+
+  <script src="../js/snowfall.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/scenes.js"></script>
+  <script src="../js/decorate.js"></script>
+  <script src="../js/tree.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Memory Board</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/activity.css">
+  <link rel="stylesheet" href="../css/final.css">
+  <link rel="stylesheet" href="../css/atmosphere.css">
+</head>
+<body>
+
+  <header class="activity-header">
+    <a class="btn" href="../index.html">← Home</a>
+    <h1>My Memory Board</h1>
+  </header>
+
+  <main class="final">
+
+    <p class="intro">Press play on the video, and see your own creations around it, like photos in a scrapbook.</p>
+
+    <section class="board" aria-label="Your memory board">
+
+      <!-- The video in the middle -->
+      <div class="video-frame" id="video-frame">
+        <video id="video" playsinline preload="metadata" aria-label="A video message"></video>
+
+        <!-- Shown until the featured video is available -->
+        <div class="video-empty">
+          <p class="big">🎬 My video is coming soon</p>
+          <p class="small">Please check back in a little while.</p>
+          <label for="video-input" class="btn btn-soft own-video">🎞️ Use my own video meanwhile</label>
+        </div>
+      </div>
+
+      <!-- The three creations (filled in by final-display.js) -->
+      <figure class="memory memory-snowman" data-creation="snowman"></figure>
+      <figure class="memory memory-tree" data-creation="tree"></figure>
+      <figure class="memory memory-cake" data-creation="cake"></figure>
+
+      <!-- A decorative note in the fourth corner -->
+      <div class="memory-note" aria-hidden="true">
+        <span>Merry Christmas</span>
+        <span>&amp; Happy Birthday</span>
+      </div>
+
+    </section>
+
+    <!-- Change this line to whatever you like -->
+    <p class="video-caption">A little message from me to you 💌</p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input type="file" id="video-input" class="visually-hidden own-video" accept="video/*">
+      <label for="video-input" class="btn btn-soft own-video">🎞️ Use my own video</label>
+      <button type="button" class="btn btn-soft own-video" id="featured-btn" hidden>↩ Back to the featured video</button>
+
+      <button type="button" class="btn" id="play-btn" disabled>▶ Play</button>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0" disabled aria-label="Move through the video">
+      <button type="button" class="btn btn-soft" id="mute-btn" disabled>🔊 Sound on</button>
+      <button type="button" class="btn" id="save-btn">🖼️ Save as picture</button>
+    </div>
+
+    <p class="status" id="status" role="status"></p>
+
+    <p class="edit-links">
+      Want to change something?
+      <a href="snowman.html">☃️ Snowman</a> ·
+      <a href="christmas-tree.html">🎄 Tree</a> ·
+      <a href="birthday-cake.html">🎂 Cake</a>
+    </p>
+
+  </main>
+
+  <script src="../js/snowfall.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/shared.js"></script>
+  <script src="../js/final-display.js"></script>
+</body>
+</html>

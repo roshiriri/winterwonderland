@@ -1,0 +1,152 @@
+/* ---------- Keep page content above the background effects ---------- */
+.fairy-lights,
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Snowfall (the flakes are created by js/snowfall.js) ---------- */
+.snowfall-layer,
+.clouds {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* clicks pass straight through */
+  z-index: 0;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(150, 185, 210, 0.9);
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(var(--drift), 110vh); }
+}
+
+/* ---------- Soft clouds ---------- */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 36px;
+  background: #fff;
+  border-radius: 999px;
+  opacity: 0.7;
+  animation: drift linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud::before { width: 56px; height: 56px; top: -26px; left: 18px; }
+.cloud::after  { width: 42px; height: 42px; top: -18px; left: 60px; }
+
+.cloud-1 { top: 14%; animation-duration: 80s; }
+.cloud-2 { top: 30%; animation-duration: 110s; animation-delay: -50s; opacity: 0.5; }
+
+@keyframes drift {
+  from { transform: translateX(-200px); }
+  to   { transform: translateX(110vw); }
+}
+
+/* ---------- Fairy lights ---------- */
+.fairy-lights {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  border-top: 2px solid var(--gold); /* this is the wire */
+}
+
+.fairy-lights li {
+  position: relative;
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--c);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* the little gold cap joining each bulb to the wire */
+.fairy-lights li::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 4px;
+  height: 7px;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+.fairy-lights li:nth-child(even) { margin-top: 6px; } /* makes the wire "sag" */
+
+.fairy-lights li:nth-child(4n+1) { --c: var(--cranberry); }
+.fairy-lights li:nth-child(4n+2) { --c: var(--gold); }
+.fairy-lights li:nth-child(4n+3) { --c: var(--winter-blue); }
+.fairy-lights li:nth-child(4n)   { --c: var(--lavender); }
+
+.fairy-lights li:nth-child(odd)  { animation-delay: 0.8s; }
+.fairy-lights li:nth-child(3n)   { animation-delay: 1.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 12px 2px var(--c); }
+  50%      { opacity: 0.55; box-shadow: 0 0 4px var(--c); }
+}
+
+/* ---------- Sparkles ---------- */
+.sparkle {
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.4rem;
+  pointer-events: none;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.7) rotate(0deg); }
+  50%      { opacity: 1;   transform: scale(1.2) rotate(20deg); }
+}
+
+/* ---------- Snowy ground at the bottom ---------- */
+.snow-ground {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.snow-ground svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+.snow-ground p {
+  margin: 0;
+  padding: 14px;
+  background: #fff;
+  color: var(--evergreen);
+}
+
+/* ---------- Kindness for people who dislike motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .fairy-lights li,
+  .sparkle {
+    animation: none;
+  }
+}

@@ -1,0 +1,287 @@
+/* ---------- Top bar: Home button + title ---------- */
+.activity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.activity-header h1 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  color: var(--cranberry);
+}
+
+/* ---------- Two columns: picture on the left, options on the right ---------- */
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  padding: 0 20px;
+}
+
+/* On narrow screens, stack them */
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage,
+.panel {
+  background: var(--ivory);
+  border: 3px solid var(--champagne);
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(47, 93, 80, 0.15);
+  padding: 20px;
+}
+
+.stage svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---------- Option groups and the little choice buttons ---------- */
+.option-group {
+  margin-bottom: 18px;
+}
+
+.option-group h2 {
+  font-size: 1.1rem;
+  color: var(--evergreen);
+  margin-bottom: 8px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--champagne);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.chip.selected {
+  background: var(--cranberry);
+  color: var(--ivory);
+  border-color: var(--gold);
+}
+
+/* ---------- Action buttons (Surprise me, Reset...) ---------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+button.btn {
+  cursor: pointer;
+}
+
+.btn-soft {
+  background: var(--ivory);
+  color: var(--cranberry);
+}
+
+
+/* ---------- Stage 4B: wide picture that fills its card ---------- */
+.stage {
+  padding: 0;          /* no ivory gap around the picture */
+  overflow: hidden;    /* clips the picture to the card's rounded corners */
+}
+
+.stage svg {
+  max-width: none;     /* let the picture use the full width of the card */
+}
+
+/* Keep the picture visible while choosing options */
+@media (min-width: 761px) {
+  .stage {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    position: sticky;
+    top: 8px;
+    z-index: 5;
+  }
+
+  .stage svg {
+    max-height: 38vh;
+  }
+}
+
+/* ---------- Stage 4C: draggable decorations ---------- */
+.sticker {
+  cursor: grab;
+  touch-action: none;      /* lets fingers drag instead of scrolling the page */
+}
+
+.sticker:active {
+  cursor: grabbing;
+}
+
+.sticker:focus {
+  outline: none;           /* the dashed ring shows selection instead */
+}
+
+.sticker .ring {
+  opacity: 0;              /* hidden until the sticker is selected */
+}
+
+.sticker.selected .ring {
+  opacity: 1;
+}
+
+.chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hint {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.options + .options {
+  margin-top: 10px;
+}
+
+/* ---------- Stage 4D: Finish & Save ---------- */
+.save-area {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--champagne);
+}
+
+.status {
+  min-height: 1.4em;           /* reserves space so the layout doesn't jump */
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--evergreen);
+}
+
+.status.error {
+  color: var(--cranberry);
+}
+
+/* A little Polaroid: we'll use this look on the memory board too */
+.polaroid {
+  max-width: 260px;
+  margin: 16px auto 0;
+  padding: 10px 10px 8px;
+  background: #fff;
+  border: 1px solid var(--champagne);
+  border-radius: 4px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  transform: rotate(-2deg);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  padding-top: 10px;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  color: var(--evergreen);
+}
+
+/* ---------- Stage 5B: twinkling fairy lights ---------- */
+@keyframes twinkle-halo {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.6; }
+}
+
+@keyframes twinkle-core {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+.light-halo {
+  animation: twinkle-halo 2.2s ease-in-out infinite;
+}
+
+.light-core {
+  animation: twinkle-core 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-halo,
+  .light-core {
+    animation: none;
+  }
+}
+
+/* ---------- Stage 6B: candle flames ---------- */
+.flame-wrap,
+.flame {
+  transform-box: fill-box;        /* spin and squash around the flame itself... */
+  transform-origin: 50% 100%;     /* ...from its bottom centre */
+}
+
+.flame-wrap.pop {
+  animation: flame-pop 0.6s ease-out;     /* plays once, when the candles are lit */
+}
+
+.flame {
+  animation: flame-flicker 0.9s ease-in-out infinite;
+}
+
+.flame-glow {
+  animation: twinkle-halo 1.8s ease-in-out infinite;   /* reuses the fairy-light keyframes */
+}
+
+@keyframes flame-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1.5deg); }
+  50%      { transform: scale(0.93, 1.08) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame-wrap.pop,
+  .flame,
+  .flame-glow {
+    animation: none;
+  }
+}
+

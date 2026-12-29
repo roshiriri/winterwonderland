@@ -1,0 +1,154 @@
+/* ---------- Colour variables: change colours HERE only ---------- */
+:root {
+  --cranberry: #9B2D45;
+  --ivory: #FFF8EE;
+  --evergreen: #2F5D50;
+  --gold: #C9A45C;
+  --winter-blue: #BFD8E6;
+  --lavender: #C9BEDD;
+  --champagne: #F1E3C8;
+  --text: #3b2a2f;
+}
+
+/* Make sizes behave predictably */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", sans-serif;
+  color: var(--text);
+  background: linear-gradient(to bottom, var(--winter-blue), var(--ivory));
+}
+
+h1, h2 {
+  font-family: "Fredoka", sans-serif;
+  margin: 0;
+}
+
+/* A cute button we can reuse on every page */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--cranberry);
+  color: var(--ivory);
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= Stage 8: polish ================= */
+
+/* Anything with the "hidden" attribute really is hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* Pages fade in, and fade out when you click a link (see shared.js) */
+body {
+  animation: page-in 0.5s ease;
+}
+
+body.leaving {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The three home-page cards float up one after another */
+.card {
+  animation: card-rise 0.6s ease backwards;
+}
+
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons feel pressed when you click them */
+.btn:active:not(:disabled),
+.chip:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* Clear focus rings for people using the keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* The little sound buttons in the corner */
+.sound-dock {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  gap: 8px;
+}
+
+.dock-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.dock-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* When a sound button is OFF it fades and gets a line through it */
+.dock-btn[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+.dock-btn[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 50%;
+  border-top: 3px solid var(--cranberry);
+  transform: rotate(-35deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .card {
+    animation: none;
+  }
+
+  body.leaving {
+    transition: none;
+  }
+}
+
